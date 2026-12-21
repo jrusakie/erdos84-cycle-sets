@@ -1,0 +1,8 @@
+4,6,8,9,10           rn          NOT REALISABLE rounds=266 excluded=11615 conflicts=978396 vars=3024 clauses=30344 cpu=34.255s
+4,6,8,9,10           rn_glucose  NOT REALISABLE rounds=253 excluded=11017 conflicts=639311 vars=3024 clauses=30344 cpu=29.899s
+4,6,8,10,11,12       rn          NOT REALISABLE rounds=30 excluded=1669 conflicts=404704 vars=3382 clauses=32750 cpu=13.291s
+4,6,8,10,11,12       rn_glucose  NOT REALISABLE rounds=27 excluded=1545 conflicts=323811 vars=3382 clauses=32750 cpu=10.177s
+3,4,6,8,10,11,12     rn          NOT REALISABLE rounds=157 excluded=4382 conflicts=444655 vars=4079 clauses=42914 cpu=11.049s
+3,4,6,8,10,11,12     rn_glucose  NOT REALISABLE rounds=162 excluded=4692 conflicts=69237 vars=4079 clauses=42914 cpu=1.440s
+4,6,8,9,10,12        rn          NOT REALISABLE rounds=56 excluded=2744 conflicts=377828 vars=3345 clauses=32104 cpu=8.498s
+4,6,8,9,10,12        rn_glucose  NOT REALISABLE rounds=66 excluded=3288 conflicts=219232 vars=3345 clauses=32104 cpu=6.286s

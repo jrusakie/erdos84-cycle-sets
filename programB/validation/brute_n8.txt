@@ -1,0 +1,10 @@
+n=0 |R_brute(n)| = 1  identical to R0.txt
+n=1 |R_brute(n)| = 1  identical to R1.txt
+n=2 |R_brute(n)| = 1  identical to R2.txt
+n=3 |R_brute(n)| = 2  identical to R3.txt
+n=4 |R_brute(n)| = 4  identical to R4.txt
+n=5 |R_brute(n)| = 6  identical to R5.txt
+n=6 |R_brute(n)| = 11  identical to R6.txt
+n=7 |R_brute(n)| = 21  identical to R7.txt
+n=8 |R_brute(n)| = 40  identical to R8.txt
+nice -n 10 ./brute 8 runs/dev  395.09s user 1.98s system 97% cpu 6:46.25 total

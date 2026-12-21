@@ -1,0 +1,9 @@
+n=0: atlas gives 1 sets, R0.txt has 1: identical
+n=1: atlas gives 1 sets, R1.txt has 1: identical
+n=2: atlas gives 1 sets, R2.txt has 1: identical
+n=3: atlas gives 2 sets, R3.txt has 2: identical
+n=4: atlas gives 4 sets, R4.txt has 4: identical
+n=5: atlas gives 6 sets, R5.txt has 6: identical
+n=6: atlas gives 11 sets, R6.txt has 11: identical
+n=7: atlas gives 21 sets, R7.txt has 21: identical
+ATLAS OK

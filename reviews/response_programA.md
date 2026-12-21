@@ -1,0 +1,17 @@
+# Response to the hostile review of Program A
+
+Review: `reviews/review_programA.md` (verdict: no error that could make the computed values
+wrong under the intended use). Fixes are in commit 3bd492a unless stated otherwise.
+
+| Item | Action |
+|------|--------|
+| P1 THREADS ≤ 0 or non-numeric gives a silent undercount | NMIN, NMAX, THREADS and MAXCUT are parsed with `strtol` and range-checked (3 ≤ NMIN ≤ NMAX ≤ 20, 1 ≤ THREADS ≤ 256). Every candidate must be marked decided before any output is written. Tested: `0`, `-j8` and `25` are rejected. |
+| P2 checkpoint trust and provenance | The first line of `ckpt<n>.txt` records n, the switches, the number of candidates and a fingerprint of the candidate list (hence of the seed R(n−1)). A run never resumes unless `RESUME=1` is set, and then only if that line matches. Every record carries an FNV-1a checksum. Conflicting duplicates are rejected. An exclusive `flock` prevents two writers. Tested: a full resume reproduces R(12); a record with ok flipped is rejected (bad checksum); a torn tail is dropped and the resumed run gives the same R(12); a different MAXCUT is rejected (header); a second concurrent run is rejected (lock). Reproduction instructions require an empty OUTDIR. |
+| P3 seed file trusted | Every witness in `R<N_MIN−1>.txt` is re-checked with the exact subset DP (vertices in range, no loops or repeated edges, spectrum equal to the stated set); duplicate sets and a missing empty set are rejected. Tested with a duplicated line and a bogus line; the real R(16) seed (5947 witnesses) is accepted in about 2 s. |
+| P4 data race on `dfs_steps` | Fixed in f91082d (`thread_local`). |
+| P5 re-check claim | proof.md now says that the DFS re-check is skipped when it exceeds its budget, and that the DP check is exact. |
+| P6 driver undocumented | proof.md §2 now describes the driver, the seed check, the checkpoint rules, and the remark that f(N) depends only on the final witnesses and the UNSAT answers at order N (the review's §5). |
+| P7 header comment (F3), auxiliary variables | The header comment now derives all symmetry-breaking constraints from the single lex-leader property (Lemma 3 (c), Corollary 4). proof.md (E6) describes the auxiliary variables and how W satisfies them. |
+| P8 bench input, n ≤ MAXN, switch semantics, provenance | Bench masks are validated; NMIN and NMAX are capped at MAXN = 20; the switches are documented in the header. The unused random exploration was removed (every run used RANDOM_SAMPLES = 0). Provenance: the decision procedure (search routines, encoder, `decide`) of HEAD 3bd492a is byte-identical to that of f91082d, which produced the n = 17 data. f91082d differs from 7c7e7a6 (n ≤ 16 data) only in the per-thread counter, the default of 64 → 1024 cuts per round and the optional EAGER5 switch (off). |
+| R1 no UNSAT certificates | Mitigated: Program B (independent code, different encoding, MiniSat instead of CaDiCaL) rejects exactly the same 21,495 sets at n = 17, and finds the same family set by set. In addition, `code/certify_unsat.py` re-runs every rejection of Program A with an incremental (IDRUP) proof, checked by idrup-check; tested completely at n = 11 (265 rejections, all verified), run for n = 17 in progress at the time of writing. |
+| R2, R3 tests only up to n = 12 | Program A reproduces f(3..16) and its families for n = 13..16 agree set by set with Boutarin's witness list in OEIS A399654; Program B covers n = 17. |

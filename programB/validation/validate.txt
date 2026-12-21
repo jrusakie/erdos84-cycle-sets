@@ -1,0 +1,36 @@
+== nounion (--no-union), n <= 13, wall 13 s
+   n=3 cpu=0.00s   n=4 cpu=0.00s   n=5 cpu=0.00s   n=6 cpu=0.00s   n=7 cpu=0.00s   n=8 cpu=0.01s   n=9 cpu=0.04s   n=10 cpu=0.13s   n=11 cpu=0.59s   n=12 cpu=2.09s   n=13 cpu=8.12s
+COMPARE OK
+== nominimal (--no-minimal), n <= 13, wall 11 s
+   n=3 cpu=0.00s   n=4 cpu=0.00s   n=5 cpu=0.00s   n=6 cpu=0.00s   n=7 cpu=0.00s   n=8 cpu=0.01s   n=9 cpu=0.04s   n=10 cpu=0.13s   n=11 cpu=0.50s   n=12 cpu=1.90s   n=13 cpu=7.44s
+COMPARE OK
+== nocover (--no-cover), n <= 13, wall 13 s
+   n=3 cpu=0.00s   n=4 cpu=0.00s   n=5 cpu=0.00s   n=6 cpu=0.00s   n=7 cpu=0.00s   n=8 cpu=0.01s   n=9 cpu=0.05s   n=10 cpu=0.14s   n=11 cpu=0.58s   n=12 cpu=2.14s   n=13 cpu=8.22s
+COMPARE OK
+== nodihedral (--no-dihedral), n <= 13, wall 26 s
+   n=3 cpu=0.00s   n=4 cpu=0.00s   n=5 cpu=0.00s   n=6 cpu=0.00s   n=7 cpu=0.00s   n=8 cpu=0.01s   n=9 cpu=0.05s   n=10 cpu=0.17s   n=11 cpu=0.84s   n=12 cpu=3.61s   n=13 cpu=17.04s
+COMPARE OK
+== noext (--no-ext), n <= 13, wall 19 s
+   n=3 cpu=0.00s   n=4 cpu=0.00s   n=5 cpu=0.00s   n=6 cpu=0.00s   n=7 cpu=0.00s   n=8 cpu=0.01s   n=9 cpu=0.05s   n=10 cpu=0.13s   n=11 cpu=0.61s   n=12 cpu=2.21s   n=13 cpu=8.77s
+COMPARE OK
+== noorient (--no-orient), n <= 13, wall 12 s
+   n=3 cpu=0.00s   n=4 cpu=0.00s   n=5 cpu=0.00s   n=6 cpu=0.00s   n=7 cpu=0.00s   n=8 cpu=0.01s   n=9 cpu=0.04s   n=10 cpu=0.12s   n=11 cpu=0.55s   n=12 cpu=1.99s   n=13 cpu=7.75s
+COMPARE OK
+== nocard (--no-card), n <= 13, wall 27 s
+   n=3 cpu=0.00s   n=4 cpu=0.00s   n=5 cpu=0.00s   n=6 cpu=0.00s   n=7 cpu=0.00s   n=8 cpu=0.01s   n=9 cpu=0.05s   n=10 cpu=0.14s   n=11 cpu=0.69s   n=12 cpu=2.68s   n=13 cpu=12.19s
+COMPARE OK
+== noparity (--no-parity), n <= 13, wall 25 s
+   n=3 cpu=0.00s   n=4 cpu=0.00s   n=5 cpu=0.00s   n=6 cpu=0.00s   n=7 cpu=0.00s   n=8 cpu=0.02s   n=9 cpu=0.05s   n=10 cpu=0.17s   n=11 cpu=0.76s   n=12 cpu=3.43s   n=13 cpu=14.30s
+COMPARE OK
+== noeager (--eager 0), n <= 13, wall 15 s
+   n=3 cpu=0.00s   n=4 cpu=0.00s   n=5 cpu=0.00s   n=6 cpu=0.00s   n=7 cpu=0.00s   n=8 cpu=0.01s   n=9 cpu=0.05s   n=10 cpu=0.14s   n=11 cpu=0.62s   n=12 cpu=2.19s   n=13 cpu=8.23s
+COMPARE OK
+== noears (--no-ears), n <= 13, wall 14 s
+   n=3 cpu=0.00s   n=4 cpu=0.00s   n=5 cpu=0.00s   n=6 cpu=0.00s   n=7 cpu=0.00s   n=8 cpu=0.01s   n=9 cpu=0.05s   n=10 cpu=0.14s   n=11 cpu=0.62s   n=12 cpu=2.50s   n=13 cpu=9.23s
+COMPARE OK
+== images (--images), n <= 13, wall 8 s
+   n=3 cpu=0.00s   n=4 cpu=0.00s   n=5 cpu=0.00s   n=6 cpu=0.00s   n=7 cpu=0.00s   n=8 cpu=0.01s   n=9 cpu=0.04s   n=10 cpu=0.12s   n=11 cpu=0.48s   n=12 cpu=1.66s   n=13 cpu=5.64s
+COMPARE OK
+== plain (--no-union --no-minimal --no-cover --no-dihedral --no-ext --no-orient --no-card --no-parity --eager 0 --no-ears), n <= 12, wall 57 s
+   n=3 cpu=0.00s   n=4 cpu=0.00s   n=5 cpu=0.00s   n=6 cpu=0.00s   n=7 cpu=0.00s   n=8 cpu=0.02s   n=9 cpu=0.07s   n=10 cpu=0.63s   n=11 cpu=3.52s   n=12 cpu=43.30s
+COMPARE OK

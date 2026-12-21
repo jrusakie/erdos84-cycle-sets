@@ -1,0 +1,14 @@
+n=5: 0/4 candidates filtered, cpu 0.0/0.0 s; slowest filtered: 
+n=6: 4/10 candidates filtered, cpu 0.0/0.0 s; slowest filtered: {5,6} 0.00s, {4,5,6} 0.00s, {3,4,6} 0.00s, {3,6} 0.00s
+n=7: 2/20 candidates filtered, cpu 0.0/0.0 s; slowest filtered: {3,4,6} 0.00s, {3,6} 0.00s
+n=8: 8/41 candidates filtered, cpu 0.0/0.0 s; slowest filtered: {4,6,7,8} 0.00s, {3,4,6,8} 0.00s, {7,8} 0.00s, {6,7,8} 0.00s
+n=9: 8/87 candidates filtered, cpu 0.0/0.0 s; slowest filtered: {4,6,7,8} 0.00s, {3,4,6,8} 0.00s, {6,7,8} 0.00s, {4,7,8} 0.00s
+n=10: 64/176 candidates filtered, cpu 0.0/0.2 s; slowest filtered: {4,6,7,8,10} 0.00s, {3,4,5,6,8,10} 0.00s, {4,5,6,8,10} 0.00s, {4,7,8,10} 0.00s
+n=11: 32/372 candidates filtered, cpu 0.1/0.7 s; slowest filtered: {4,6,8,9,10} 0.02s, {4,8,9,10} 0.01s, {3,4,5,6,8,10} 0.01s, {4,5,6,8,10} 0.00s
+n=12: 152/766 candidates filtered, cpu 0.6/3.3 s; slowest filtered: {4,6,8,9,10} 0.21s, {4,8,9,10} 0.06s, {4,6,8,9,10,12} 0.04s, {3,4,6,8,9,10,12} 0.04s
+n=13: 128/1562 candidates filtered, cpu 2.2/13.0 s; slowest filtered: {4,6,8,9,10,12} 0.34s, {4,6,8,10,11,12} 0.33s, {3,4,6,8,9,10,12} 0.32s, {4,6,8,9,10,11,12} 0.26s
+n=14: 880/3174 candidates filtered, cpu 15.7/63.8 s; slowest filtered: {4,6,8,10,11,12} 2.36s, {4,6,7,8,10,11,12,14} 0.73s, {4,6,8,10,11,12,14} 0.70s, {3,4,6,8,9,10,12,14} 0.55s
+n=15: 432/6467 candidates filtered, cpu 54.0/254.0 s; slowest filtered: {4,6,8,10,11,12} 12.64s, {4,6,8,10,11,12,14} 5.31s, {4,6,7,8,10,12,13,14} 4.31s, {4,6,8,10,11,12,13,14} 4.19s
+FILTER CONSISTENT
+n=16: 1984/13103 candidates filtered, cpu 77.3/663.6 s; slowest filtered: {3,4,6,8,10,11,12,14} 33.12s, {3,4,6,10,11,12,14} 12.56s, {3,4,6,8,10,11,14} 5.26s, {3,4,6,8,11,12,14} 4.71s
+FILTER CONSISTENT

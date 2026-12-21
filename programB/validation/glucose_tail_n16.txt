@@ -1,0 +1,3 @@
+3,4,6,8,10,11,12       glucose NOT REALISABLE rounds=560 excluded=19611 conflicts=503018 vars=4873 clauses=53165 cpu=24.231s
+3,4,6,8,9,10,12        glucose NOT REALISABLE rounds=559 excluded=24120 conflicts=550634 vars=4340 clauses=44361 cpu=27.361s
+3,4,6,8,10,11,12,14    glucose NOT REALISABLE rounds=1 excluded=0 conflicts=42304 vars=4554 clauses=44624 cpu=1.104s

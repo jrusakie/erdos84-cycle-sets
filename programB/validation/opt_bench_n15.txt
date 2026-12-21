@@ -1,0 +1,20 @@
+4,6,8,10,11,12   default        NOT REALISABLE rounds=27 excluded=1545 conflicts=323811 vars=3382 clauses=32750 cpu=11.006s
+4,6,8,10,11,12   --no-minimal   NOT REALISABLE rounds=29 excluded=1598 conflicts=324517 vars=3382 clauses=32687 cpu=9.684s
+4,6,8,10,11,12   --no-cover     NOT REALISABLE rounds=30 excluded=1697 conflicts=334013 vars=3382 clauses=32747 cpu=10.299s
+4,6,8,10,11,12   --no-dihedral  NOT REALISABLE rounds=24 excluded=1379 conflicts=676724 vars=2062 clauses=24853 cpu=9.157s
+4,6,8,10,11,12   --no-ext       NOT REALISABLE rounds=142 excluded=8181 conflicts=392415 vars=3306 clauses=32295 cpu=11.956s
+4,6,8,10,11,12   --no-orient    NOT REALISABLE rounds=28 excluded=1623 conflicts=468932 vars=3382 clauses=31904 cpu=15.963s
+4,6,8,10,11,12   --no-ears      NOT REALISABLE rounds=132 excluded=7961 conflicts=361171 vars=3382 clauses=32390 cpu=11.378s
+4,6,8,10,11,12   --eager 3      NOT REALISABLE rounds=27 excluded=1545 conflicts=323811 vars=3382 clauses=32750 cpu=10.716s
+4,6,8,10,11,12   --eager 5      NOT REALISABLE rounds=22 excluded=1205 conflicts=427232 vars=3382 clauses=39302 cpu=16.216s
+4,6,8,10,11,12   --no-card      TIMEOUT (90 s)
+4,6,8,9,10,12    default        NOT REALISABLE rounds=66 excluded=3288 conflicts=219232 vars=3345 clauses=32104 cpu=5.952s
+4,6,8,9,10,12    --no-minimal   NOT REALISABLE rounds=58 excluded=2769 conflicts=241933 vars=3345 clauses=32041 cpu=7.068s
+4,6,8,9,10,12    --no-cover     NOT REALISABLE rounds=59 excluded=2924 conflicts=246883 vars=3345 clauses=32101 cpu=6.835s
+4,6,8,9,10,12    --no-dihedral  NOT REALISABLE rounds=115 excluded=4178 conflicts=235645 vars=2025 clauses=24207 cpu=6.490s
+4,6,8,9,10,12    --no-ext       NOT REALISABLE rounds=200 excluded=10430 conflicts=280321 vars=3269 clauses=31649 cpu=8.505s
+4,6,8,9,10,12    --no-orient    NOT REALISABLE rounds=51 excluded=2357 conflicts=264793 vars=3345 clauses=31228 cpu=7.293s
+4,6,8,9,10,12    --no-ears      NOT REALISABLE rounds=147 excluded=8070 conflicts=251328 vars=3345 clauses=31780 cpu=7.417s
+4,6,8,9,10,12    --eager 3      NOT REALISABLE rounds=66 excluded=3288 conflicts=219232 vars=3345 clauses=32104 cpu=6.064s
+4,6,8,9,10,12    --eager 5      NOT REALISABLE rounds=53 excluded=2541 conflicts=239213 vars=3345 clauses=38656 cpu=6.558s
+4,6,8,9,10,12    --no-card      NOT REALISABLE rounds=59 excluded=2783 conflicts=404030 vars=2882 clauses=30359 cpu=12.128s
