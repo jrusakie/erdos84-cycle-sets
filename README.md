@@ -116,4 +116,4 @@ edge lemma (which he has also formalized in Lean 4) and the SAT scheme of `39965
 OEIS A399654 (S. Manyama, P. Boutarin); CaDiCaL (A. Biere et al.), MiniSat (N. Eén,
 N. Sörensson), Glucose (G. Audemard, L. Simon), networkx. Code: MIT licence.
 
-Work by Juan Rusakiewicz with Claude (Anthropic), December 2026.
+Work by Juan Rusakiewicz Serna with Claude (Anthropic), December 2026.
