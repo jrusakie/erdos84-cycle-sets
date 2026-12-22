@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this work, please cite it as below."
 title: "Erdős Problem #84: the exact number f(17) = 11273 of cycle sets of graphs on 17 vertices"
-abstract: "Exact computation with two independent programs, a proof of the method, data and review. Produced with AI assistance (Claude, Anthropic); see the README. Not peer reviewed."
+abstract: "Exact computation with two independent programs, a Lean proof of the reduction, checked incremental SAT proofs and a downloadable sample. Produced with assistance from Claude and OpenAI Codex. See the README for scope and provenance."
 authors:
   - family-names: Rusakiewicz Serna
     given-names: Juan

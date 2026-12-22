@@ -28,6 +28,17 @@ A. Dunås's 2026 Uppsala report) and f(13), …, f(16) from P. Boutarin (OEIS, N
 Our families for n = 13..16 coincide set by set with Boutarin's published list of witnesses.
 Small values such as these do not decide question 2.
 
+## Certificates and formal proof
+
+The [audit supplement](AUDIT.md) gives a Lean proof of the mathematical
+reduction, including the simultaneous symmetry rules. All 21,495 negative
+decisions at order 17 were rerun with checked incremental proofs, and every
+lazy clause was checked for a single cycle of forbidden length. A separate
+Python specification compares all static clauses of the
+[six downloadable proof pairs](https://github.com/jrusakie/erdos84-cycle-sets/releases/tag/audit-17).
+The [manual verification workflow](.github/workflows/lean.yml) checks those
+pairs and replays the Lean modules. The exact numerical count is computational.
+
 ## Method (details and proofs in [`proof.md`](proof.md))
 
 For each n we decide, for every subset T of {3, …, n} that is not already realizable with
@@ -78,7 +89,7 @@ Program A (C++17 and CaDiCaL 3.1.1):
 
 ```bash
 git clone https://github.com/arminbiere/cadical.git tools/cadical
-(cd tools/cadical && git checkout 601d873 && ./configure && make)
+(cd tools/cadical && git checkout 601d873c26b9061c6f35a5a39d59a18ed175010e && ./configure && make)
 c++ -O2 -std=c++17 -I tools/cadical/src -o code/cyclesat code/cyclesat.cpp \
     tools/cadical/build/libcadical.a -lpthread
 mkdir out && ./code/cyclesat 3 17 3 out      # 3 threads
@@ -101,7 +112,7 @@ incremental proof and checks it with [idrup-check](https://github.com/arminbiere
 
 ```bash
 git clone https://github.com/arminbiere/idrup-check.git tools/idrup-check
-(cd tools/idrup-check && ./configure && make)
+(cd tools/idrup-check && git checkout 14ef226689dce88a40ddc7471713687007d44337 && ./configure && make idrup-check)
 c++ -O2 -std=c++17 -I tools/cadical/src -I code -o code/idrup_spot code/idrup_spot.cpp \
     tools/cadical/build/libcadical.a -lpthread
 mkdir cert && python -I code/certify_unsat.py 17 data/stats17_programA.txt cert cert.log 3
@@ -116,4 +127,7 @@ edge lemma (which he has also formalized in Lean 4) and the SAT scheme of `39965
 OEIS A399654 (S. Manyama, P. Boutarin); CaDiCaL (A. Biere et al.), MiniSat (N. Eén,
 N. Sörensson), Glucose (G. Audemard, L. Simon), networkx. Code: MIT licence.
 
-Work by Juan Rusakiewicz Serna with Claude (Anthropic), December 2026.
+Work by Juan Rusakiewicz Serna, December 2026. Claude (Anthropic) assisted with
+the original computation and review. OpenAI Codex (GPT-6) developed the Lean
+proof, the new audit tools and the proof sample, and ran the independent
+checks described in [AUDIT.md](AUDIT.md).

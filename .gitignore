@@ -1,0 +1,11 @@
+.DS_Store
+lean/.lake/
+__pycache__/
+*.pyc
+tools/
+out/
+cert/
+code/cyclesat
+code/idrup_spot
+*.icnf
+*.idrup

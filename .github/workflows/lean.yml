@@ -1,0 +1,50 @@
+name: Lean
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Build, audit and replay
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      LEAN_NUM_THREADS: "1"
+    steps:
+      - name: Check out the selected revision
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Check out the independent incremental proof checker
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          repository: arminbiere/idrup-check
+          ref: 14ef226689dce88a40ddc7471713687007d44337
+          path: tools/idrup-check
+          persist-credentials: false
+
+      - name: Fetch the six proof pairs from the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download audit-17 --repo "$GITHUB_REPOSITORY" --pattern '*.xz' --dir cert
+
+      - name: Check data, audit the sampled transcripts and replay the incremental proofs
+        run: |
+          (cd data && sha256sum --check SHA256SUMS)
+          (cd tools/idrup-check && ./configure && make idrup-check)
+          python3 -I code/audit_sample.py --assets cert --checker tools/idrup-check/idrup-check
+
+      - name: Build project and audit the axiom dependencies
+        uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c # v1
+        with:
+          lake-package-directory: lean
+          build: "true"
+          axiom-audit: "true"
+          axiom-audit-root: Erdos84
+          axiom-audit-allow: propext,Classical.choice,Quot.sound
+
+      - name: Print the conclusions, check axioms and replay the local modules
+        run: bash verify.sh
