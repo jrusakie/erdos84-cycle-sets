@@ -1,12 +1,11 @@
 cff-version: 1.2.0
 message: "If you use this work, please cite it as below."
-title: "Erdős Problem #84: the exact number f(17) = 11273 of cycle sets of graphs on 17 vertices"
-abstract: "Exact computation with two independent programs, a Lean proof of the reduction, checked incremental SAT proofs and a downloadable sample. Produced with assistance from Claude and OpenAI Codex. See the README for scope and provenance."
+title: "Counting cycle-length sets on 17 and 18 vertices (Erdős problem 84)"
+abstract: "Two SAT implementations compute the realizable cycle-length sets of graphs on 17 and 18 vertices. Includes witness graphs, decision tables, a Lean formalization of the reduction, and selected incremental proof files. See STATUS18.md for the extent of the order-18 proof audit and CONTRIBUTIONS.md for AI assistance."
 authors:
   - family-names: Rusakiewicz Serna
     given-names: Juan
     alias: jrusakie
-date-released: "2026-12-21"
 url: "https://github.com/jrusakie/erdos84-cycle-sets"
 repository-code: "https://github.com/jrusakie/erdos84-cycle-sets"
 license: MIT

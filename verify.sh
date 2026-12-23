@@ -4,6 +4,7 @@ set -euo pipefail
 export LEAN_NUM_THREADS="${LEAN_NUM_THREADS:-1}"
 cd "$(dirname "$0")"
 python3 -I code/audit_sample.py
+python3 -I code/audit18.py
 python3 -I code/test_audit.py
 cd lean
 lean --version

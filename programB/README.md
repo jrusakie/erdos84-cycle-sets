@@ -19,7 +19,7 @@ variables). Nothing under `../code`, `../scratch`, `../tools` or
 
 |R(n)| for n = 0..16 equals the known values of A399654
 (1, 1, 1, 2, 4, 6, 11, 21, 40, 75, 133, 247, 467, 878, 1644, 3152, 5947), and
-**|R(17)| = 11273** (new). Final configuration (`runs/final`, MiniSat,
+**|R(17)| = 11273** and **|R(18)| = 21342**. Final configuration (`runs/final`, MiniSat,
 all options on), CPU seconds of one core (Apple M5 Pro, `nice -n 10`, other
 jobs running on the other cores):
 
@@ -40,6 +40,7 @@ jobs running on the other cores):
 | 15 | 3152 | 81 + 1427 | 6467 | 5040 (432) | 115.86 | {4,6,7,9,11,12,13} 0.96 s |
 | 16 | 5947 | 129 + 2666 | 13103 | 10437 (1984) | 421.06 | {4,6,9,11,12,13} 3.58 s |
 | **17** | **11273** | 241 + 5085 | 26580 | 21495 (1504) | 2007.85 | {4,6,7,8,9,10,11,13,15,16,17} 21.4 s |
+| **18** | **21342** | 471 + 9598 | 53792 | 44194 (11040) | 7283.11 | {4,6,8,9,10,11,13,15,16,17} 163.7 s |
 
 "SAT decisions" counts the candidates (subsets of {3..n} not in R(n-1) and
 not obtained by union); those ruled out by the parity lemma need no SAT call.
@@ -48,8 +49,7 @@ not obtained by union); those ruled out by the parity lemma need no SAT call.
 2008 s). At n = 17 the 16384 candidates with M = 17 (odd, so no parity lemma)
 take 1178 s, the 6523 with M = 16 take 312 s and those with M <= 15 the rest
 (the cost per candidate grows with the number n - M of outer vertices; the
-slowest candidates have odd M). Extrapolating a factor 4–5, n = 18 would need
-about 2–3 hours of one core (about 54 000 SAT decisions); it was not run.
+slowest candidates have odd M). The order-18 run used 7,283 CPU seconds. See the [order-18 note](../ORDER18.md).
 Memory stays below 50 MB.
 
 **Same families from different runs** (`compare_runs.py`, every n listed):

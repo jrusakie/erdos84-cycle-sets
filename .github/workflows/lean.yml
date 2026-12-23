@@ -36,6 +36,7 @@ jobs:
           (cd data && sha256sum --check SHA256SUMS)
           (cd tools/idrup-check && ./configure && make idrup-check)
           python3 -I code/audit_sample.py --assets cert --checker tools/idrup-check/idrup-check
+          python3 -I code/audit18.py --checker tools/idrup-check/idrup-check
 
       - name: Build project and audit the axiom dependencies
         uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c # v1

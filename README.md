@@ -1,133 +1,46 @@
-# Erdős problem #84: the exact number of cycle sets for n = 17
+# Counting cycle-length sets on 17 and 18 vertices
 
-The *cycle set* of a graph is the set of lengths of its cycles. Erdős and Faudree asked how
-many different cycle sets the graphs on n vertices have; call this number f(n) (OEIS
-[A399654](https://oeis.org/A399654); [erdosproblems.com/84](https://www.erdosproblems.com/84)).
-Question 1, f(n) = o(2^n), was settled by Verstraëte (2004); question 2, whether
-f(n)/2^{n/2} → ∞, is open.
+**Juan Rusakiewicz Serna** · [Erdős problem 84](https://www.erdosproblems.com/84) · [OEIS A399654](https://oeis.org/A399654)
 
-This repository contains a new exact value,
+A cycle-length set records the lengths of all simple cycles in a finite simple undirected graph. The function $f(n)$ counts the distinct sets that occur on $n$ vertices. It includes the empty set. Adding isolated vertices preserves the set.
 
-> **f(17) = 11273,**
+Two independently implemented searches agree, set for set, on **11,273** realizable sets at order 17 and **21,342** at order 18. [All 44,194 exclusions at order 18 passed independent proof checks](STATUS18.md). The numerical results are computational. The asymptotic question about $f(n)/2^{n/2}$ remains open.
 
-and an independent recomputation of f(n) for every n ≤ 16, with the complete family of cycle
-sets for each n and a witness graph for every set. The value for n = 17 is computed by two
-programs written independently of each other (different encodings, different SAT solvers,
-no shared code), which agree set by set.
+[Proof of the reduction](proof.md) · [Audit at order 17](AUDIT.md) · [Order-18 computation and reproduction](ORDER18.md) · [Data and checksums](data/SHA256SUMS) · [Contributions](CONTRIBUTIONS.md)
 
-| n | f(n) | f(n)/2^{n/2} | new sets containing n | other new sets |
-|---|------|--------------|------------------------|----------------|
-| 13 | 878 | 9.70 | 271 | 140 |
-| 14 | 1644 | 12.84 | 472 | 294 |
-| 15 | 3152 | 17.41 | 935 | 573 |
-| 16 | 5947 | 23.23 | 1669 | 1126 |
-| **17** | **11273** | **31.14** | 3164 | 2162 |
+## Counts
 
-Previously known: f(n) for n ≤ 12 from S. Manyama's OEIS entry A399654 (for n ≤ 10 also in
-A. Dunås's 2026 Uppsala report) and f(13), …, f(16) from P. Boutarin (OEIS, November 2026).
-Our families for n = 13..16 coincide set by set with Boutarin's published list of witnesses.
-Small values such as these do not decide question 2.
+| Order | Distinct sets | Carried forward | New with an n-cycle | Other new | Excluded |
+|---:|---:|---:|---:|---:|---:|
+| 13 | 878 | 467 | 271 | 140 | 1,170 |
+| 14 | 1,644 | 878 | 472 | 294 | 2,452 |
+| 15 | 3,152 | 1,644 | 935 | 573 | 5,040 |
+| 16 | 5,947 | 3,152 | 1,669 | 1,126 | 10,437 |
+| 17 | 11,273 | 5,947 | 3,164 | 2,162 | 21,495 |
+| 18 | 21,342 | 11,273 | 5,731 | 4,338 | 44,194 |
 
-## Certificates and formal proof
+At order 18, the 16 possible lengths from 3 to 18 give 65,536 subsets. Of these, 11,273 were already realizable on 17 vertices. The two programs agree on the classification of every remaining subset. In particular, 4,338 sets first require 18 vertices even though none of them contains 18.
 
-The [audit supplement](AUDIT.md) gives a Lean proof of the mathematical
-reduction, including the simultaneous symmetry rules. All 21,495 negative
-decisions at order 17 were rerun with checked incremental proofs, and every
-lazy clause was checked for a single cycle of forbidden length. A separate
-Python specification compares all static clauses of the
-[six downloadable proof pairs](https://github.com/jrusakie/erdos84-cycle-sets/releases/tag/audit-17).
-The [manual verification workflow](.github/workflows/lean.yml) checks those
-pairs and replays the Lean modules. The exact numerical count is computational.
+## How to check the result
 
-## Method (details and proofs in [`proof.md`](proof.md))
+- **Positive cases.** Each program supplies one witness graph for every realized set. The witness checks use both NetworkX and a separate depth-first traversal. The witnesses alone establish the lower bounds.
+- **Negative cases.** Program A uses position variables and CaDiCaL. Program B uses arc and rank variables and MiniSat. Both search for a graph with the prescribed cycles, then exclude any forbidden cycle they find. Program B can also construct witnesses by gluing smaller ones. [The independent proof checks](ORDER18.md) concern Program A.
+- **Formal scope.** The [Lean project](lean) proves properties of the mathematical reduction and the conditional counting argument. The solver runs, emitted formulas, witness data and final numerical counts are checked separately.
 
-For each n we decide, for every subset T of {3, …, n} that is not already realizable with
-n − 1 vertices, whether some graph on n vertices has cycle set exactly T.
-
-- An edge-minimal witness is the union of one cycle of each length in T (edge lemma, as in
-  Manyama's programs for A399654).
-- A longest such cycle can be labelled 0, 1, …, M−1, and the witness can be chosen
-  lexicographically largest in its orbit under the symmetries of that cycle and of the other
-  vertices; this justifies the symmetry-breaking constraints.
-- The SAT formula asks for the long cycle, one cycle of every other length of T, every edge on
-  one of these cycles, and the symmetry constraints. Cycles of lengths outside T are excluded
-  lazily: each model is searched exhaustively, and every forbidden cycle found becomes the
-  clause "not all edges of this cycle". UNSAT proves that T is not realizable; a model without
-  forbidden cycles is a witness.
-
-## Verification
-
-- **Program A** (`code/cyclesat.cpp`, C++ with CaDiCaL 3.1.1): the method above, with
-  position variables for the cycles.
-- **Program B** (`programB/`, C++ with MiniSat; Glucose as a second solver for n ≤ 16):
-  written by a separate agent that never saw program A. It uses arc and rank variables for the
-  cycles, gluing of two smaller witnesses at a vertex, a parity lemma and further constraints,
-  all proved in `programB/README.md`.
-- Both programs give the same family for every n ≤ 17, and at n = 17 both reject exactly the
-  same 21,495 sets (`python -I code/compare_families.py data/R17_programA.txt data/R17_programB.txt`).
-- Every witness graph is checked by `code/verify_witnesses.py` with `networkx.simple_cycles`
-  and an independent depth-first enumeration, besides the internal checks of both programs. This
-  alone shows f(17) ≥ 11273.
-- An independent hostile review of program A and of `proof.md`, with a response, is in
-  `reviews/`.
-
-## Data
-
-`data/` holds, for n = 13..17, the family R(n) from each program and per-candidate logs:
-
-- `R<n>_programA.txt`: one line per realizable set: the set as a bitmask (bit L for length L),
-  the order at which it first appears, and the edges of a witness;
-- `R<n>_programB.txt`: the same without the order;
-- `stats<n>_programA.txt`: every candidate decided at order n: mask, realizable (1/0), SAT
-  rounds, cuts, seconds;
-- `log<n>_programB.tsv`: program B's decisions (method, rounds, time, witness);
-- `SHA256SUMS`: checksums of all of these.
-
-## Reproducing
-
-Program A (C++17 and CaDiCaL 3.1.1):
+Quick checks, using Python 3.10 or later from the repository root, compare the two witness families and reproduce the growth table.
 
 ```bash
-git clone https://github.com/arminbiere/cadical.git tools/cadical
-(cd tools/cadical && git checkout 601d873c26b9061c6f35a5a39d59a18ed175010e && ./configure && make)
-c++ -O2 -std=c++17 -I tools/cadical/src -o code/cyclesat code/cyclesat.cpp \
-    tools/cadical/build/libcadical.a -lpthread
-mkdir out && ./code/cyclesat 3 17 3 out      # 3 threads
+python3 -I code/compare_families.py data/R17_programA.txt data/R17_programB.txt
+python3 -I code/compare_families.py data/R18_programA.txt data/R18_programB.txt
+python3 -I code/family_stats.py data/R{13,14,15,16,17,18}_programA.txt
+python3 -I code/audit_sample.py
+python3 -I code/audit18.py
 ```
 
-On one core of an Apple M5 Pro, n = 17 took 4.8 CPU hours and n ≤ 16 together about 1.7. Use an
-empty output directory (a checkpoint is only resumed with `RESUME=1`). To recompute only n = 17, copy `data/R16_programA.txt` to `out/R16.txt` and run `./code/cyclesat 17 17 3 out`.
+The [manual workflow](.github/workflows/lean.yml) requires complete audit records for both orders and checks the archived examples. The [order-17 release](https://github.com/jrusakie/erdos84-cycle-sets/releases/tag/audit-17) provides six proof pairs. The [order-18 sample](data/proofs18) contains three. See [the reproduction notes](ORDER18.md) for solver builds, strict checks and the distinction between records and proofs.
 
-Program B (MiniSat): see `programB/README.md`; n = 17 took 33 CPU minutes, n ≤ 16 ten.
+## Earlier values and credit
 
-Checks (Python 3.10+ with networkx 3.x):
+S. Manyama contributed the early terms of A399654 and a SAT approach to this problem. A. Dunås also computed small cases. P. Boutarin supplied the order-13 through order-16 terms. The families for those orders agree with Boutarin’s witness list. See [the original computation](proof.md) for references and [the contributions statement](CONTRIBUTIONS.md) for the roles of the author, Claude and OpenAI Codex.
 
-```bash
-python -I code/compare_families.py data/R17_programA.txt data/R17_programB.txt   # IDENTICAL
-python -I code/verify_witnesses.py data/R17_programA.txt 17                     # every witness
-```
-
-Certifying the "not realizable" answers of program A (rebuilds each decision with an
-incremental proof and checks it with [idrup-check](https://github.com/arminbiere/idrup-check)):
-
-```bash
-git clone https://github.com/arminbiere/idrup-check.git tools/idrup-check
-(cd tools/idrup-check && git checkout 14ef226689dce88a40ddc7471713687007d44337 && ./configure && make idrup-check)
-c++ -O2 -std=c++17 -I tools/cadical/src -I code -o code/idrup_spot code/idrup_spot.cpp \
-    tools/cadical/build/libcadical.a -lpthread
-mkdir cert && python -I code/certify_unsat.py 17 data/stats17_programA.txt cert cert.log 3
-```
-
-## Credits and licence
-
-The approach builds on S. Manyama's programs for A399654
-([github.com/manman4/OEIS_03](https://github.com/manman4/OEIS_03/tree/main/399/399654)): the
-edge lemma (which he has also formalized in Lean 4) and the SAT scheme of `399654_03.c`
-(longest cycle fixed, position variables, lazy exclusion of forbidden cycles; n ≤ 12).
-OEIS A399654 (S. Manyama, P. Boutarin); CaDiCaL (A. Biere et al.), MiniSat (N. Eén,
-N. Sörensson), Glucose (G. Audemard, L. Simon), networkx. Code: MIT licence.
-
-Work by Juan Rusakiewicz Serna, December 2026. Claude (Anthropic) assisted with
-the original computation and review. OpenAI Codex (GPT-6) developed the Lean
-proof, the new audit tools and the proof sample, and ran the independent
-checks described in [AUDIT.md](AUDIT.md).
+Code is distributed under the [MIT licence](LICENSE). See [CITATION.cff](CITATION.cff) for attribution. Please identify the exact revision and audit status when citing the results.

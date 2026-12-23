@@ -1,4 +1,6 @@
-# Erdős #84: exact values of f(n) up to n = 17
+# Erdős problem 84 · The reduction and the computation through order 17
+
+The [order-18 extension](ORDER18.md) uses the same reduction. The original results and review below cover orders through 17.
 
 Status labels: **[proved]** = proved here in full; **[cited]** = taken from the literature;
 **[computational]** = established by the programs in `code/` (and the independent program in
@@ -19,7 +21,7 @@ f(17) = **11273**.
   knowledge f(13..16) had a single source until now; the computation here confirms them with
   two further independent programs and gives the complete families R(13..16), which agree
   set by set with Boutarin's published witness list.
-- **f(17) is new.**
+- The order-17 computation extends the published table through 16.
 
 ## 1. Facts used
 

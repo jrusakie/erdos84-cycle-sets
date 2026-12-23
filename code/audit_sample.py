@@ -46,37 +46,43 @@ def words(path):
     return path.read_text(encoding="ascii").splitlines()
 
 
-def records():
-    stats_path = DATA / "stats17_programA.txt"
+def check_records(n, previous_count, expected_count):
+    stats_path = DATA / f"stats{n}_programA.txt"
     stats = unique(words(stats_path))
-    known = set(range(0, 1 << 18, 8))
+    known = set(range(0, 1 << (n+1), 8))
     negative = {m: (int(r), int(c)) for m, (flag, r, c, _) in stats.items() if flag == "0"}
-    prior = set(unique(words(DATA / "R16_programA.txt")))
-    require(prior == set(unique(words(DATA / "R16_programB.txt"))), "prior families disagree")
-    require(len(prior) == 5947 and set(stats) == known-prior, "wrong candidate list")
+    prior = set(unique(words(DATA / f"R{n-1}_programA.txt")))
+    require(prior == set(unique(words(DATA / f"R{n-1}_programB.txt"))), "prior families disagree")
+    require(len(prior) == previous_count and set(stats) == known-prior, "wrong candidate list")
     require(all(row[0] in ("0", "1") for row in stats.values()), "unknown A decision")
     b = {}
-    for line in words(DATA / "log17_programB.tsv"):
+    for line in words(DATA / f"log{n}_programB.tsv"):
         if line.startswith("#"):
             continue
-        n, m, _, decision, *_ = line.split()
+        order, m, _, decision, *_ = line.split()
         m = int(m)
-        require(n == "17" and m not in b, "unexpected or repeated B record")
+        require(order == str(n) and m not in b, "unexpected or repeated B record")
         require(decision in ("SAT", "UNSAT", "UNION"), "unknown B decision")
         b[m] = decision
     require(set(b) == set(stats), "candidate lists disagree")
     require({m for m in b if b[m] == "UNSAT"} == set(negative), "negative lists disagree")
     for label in "AB":
-        family = set(unique(words(DATA / f"R17_program{label}.txt")))
-        require(family <= known and len(family) == 11273, f"bad family {label}")
+        family = set(unique(words(DATA / f"R{n}_program{label}.txt")))
+        require(family <= known and len(family) == expected_count, f"bad family {label}")
         require(set(negative) == known-family, f"not the complement of family {label}")
-    checked = unique(words(DATA / "checked17.tsv"))
+    checked = unique(words(DATA / f"checked{n}.tsv"))
     require(set(checked) == set(negative), "missing or extraneous decision")
     for m, (r, c) in negative.items():
         require(checked[m] == ["VERIFIED", str(r), str(c)], f"bad record {m}")
-    print("Record cross-check against the two families")
+    print(f"Order {n} cross-check against both witness families")
     print(f"  {len(checked)} negatives, {sum(r for r, _ in negative.values())} SAT rounds, "
           f"{sum(c for _, c in negative.values())} cuts")
+    return negative
+
+
+def records():
+    check_records(17, 5947, 11273)
+    stats_path = DATA / "stats17_programA.txt"
     return sample(stats_path.read_text(encoding="ascii"))
 
 

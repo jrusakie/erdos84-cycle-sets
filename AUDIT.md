@@ -2,6 +2,8 @@
 
 Juan Rusakiewicz Serna
 
+For the subsequent calculation see the [order-18 note](ORDER18.md) and its [verification status](STATUS18.md).
+
 This supplement to [the proof](proof.md) separates three questions. Does the
 encoding retain a witness of every feasible spectrum? Does the implementation
 write the intended formula? Are the solver's negative answers justified?
@@ -73,7 +75,7 @@ number of satisfiable rounds and number of lazy clauses. The last two
 columns agree with the original Program A statistics for every rejection.
 `python3 -I code/audit_sample.py` compares the candidate lists, both
 programs' decisions, the complement of both witness families, and the
-check records. The table is a log. The [full replay commands](README.md#reproducing)
+check records. The table is a log. The [full replay commands](ORDER18.md#4-reproducing)
 regenerate and check the proofs, deleting each temporary pair after use.
 
 ## 3. Six downloadable ICNF/IDRUP proof pairs

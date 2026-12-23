@@ -17,3 +17,6 @@
 # options: solver=minisat union=1 minimal=1 cover=1 dihedral=1 ext=1 orient=1 card=1 parity=1 eager=4 ears=1 per_round=64 images=0
 # n	|R(n)|	new	new_by_union	sat_calls	sat_realisable	sat_unrealisable	cpu_total_s	cpu_sat_s	cpu_max_s	set_of_max	rounds_total
 17	11273	5326	241	26580	5085	21495	2007.85	2007.34	21.417	{4,6,7,8,9,10,11,13,15,16,17}	528456
+# options: solver=minisat union=1 minimal=1 cover=1 dihedral=1 ext=1 orient=1 card=1 parity=1 eager=4 ears=1 per_round=64 images=0
+# n	|R(n)|	new	new_by_union	sat_calls	sat_realisable	sat_unrealisable	cpu_total_s	cpu_sat_s	cpu_max_s	set_of_max	rounds_total
+18	21342	10069	471	53792	9598	44194	7283.11	7281.79	163.700	{4,6,8,9,10,11,13,15,16,17}	1492690
